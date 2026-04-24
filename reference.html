@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#e9bcb9",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#bec6e0",
+                        "on-primary-fixed-variant": "#930019",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed": "#ffdad8",
+                        "on-tertiary-container": "#22293d",
+                        "surface-container": "#201f1f",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#3d0506",
+                        "outline": "#b08784",
+                        "error-container": "#93000a",
+                        "outline-variant": "#5f3e3d",
+                        "on-primary": "#68000e",
+                        "background": "#131313",
+                        "primary": "#ffb3af",
+                        "surface-tint": "#ffb3af",
+                        "primary-fixed-dim": "#ffb3af",
+                        "on-tertiary": "#283044",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-secondary": "#5a1a18",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-background": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "on-secondary-container": "#ff9e97",
+                        "primary-container": "#ff5357",
+                        "secondary-container": "#7a322e",
+                        "surface-dim": "#131313",
+                        "secondary": "#ffb3ad",
+                        "tertiary-container": "#8990a8",
+                        "on-primary-container": "#5c000b",
+                        "inverse-primary": "#bf0024",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-primary-fixed": "#410006",
+                        "on-secondary-fixed-variant": "#77302c",
+                        "secondary-fixed-dim": "#ffb3ad",
+                        "inverse-on-surface": "#313030",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "surface": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "margin": "40px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "mono-data": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "display-xl": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "mono-data": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(19, 19, 19, 0.4);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 83, 87, 0.1);
+        }
+        .glow-red {
+            box-shadow: 0 0 20px rgba(255, 83, 87, 0.3);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(69, 10, 10, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(255,0,51,0.1)]">
+<div class="flex justify-between items-center px-10 py-4 max-w-[1440px] mx-auto">
+<div class="text-2xl font-black italic tracking-tighter text-red-600 font-['Space_Grotesk']">
+                LaunchPad
+            </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-['Space_Grotesk'] text-zinc-400 hover:text-white transition-colors duration-300 tracking-tight" href="#">Solutions</a>
+<a class="font-['Space_Grotesk'] text-zinc-400 hover:text-white transition-colors duration-300 tracking-tight" href="#">Technology</a>
+<a class="font-['Space_Grotesk'] text-zinc-400 hover:text-white transition-colors duration-300 tracking-tight" href="#">Pricing</a>
+<a class="font-['Space_Grotesk'] text-zinc-400 hover:text-white transition-colors duration-300 tracking-tight" href="#">About</a>
+</nav>
+<button class="active:scale-95 transition-transform bg-primary-container text-on-primary-container font-headline-md px-6 py-2 rounded-lg glow-red text-sm font-bold uppercase tracking-widest">
+                Get Started
+            </button>
+</div>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="Cinematic wide shot of a futuristic spacecraft orbiting a glowing red planet with detailed atmospheric textures and distant stars" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1HDQ0acHJKZlBsl0dEkkR69r0E4Svy1mYyz05Te0NgCb3oOJ5ibuAjGX7IZDTUuI8_DTPUYP6w6yFZPhWbd0HBD4aB6im_dEpIusMEAY-TUSZlKFkE4c3q-WFdP1E3DNPYXCcQOj9FyGXhxd-NBUSkv5ehHuh8bCGcJl2TmsvJijWrfGv7LsSrq6hK-M30kmumyoV5IT5K1hEc3VY7zYsaMvB_e1uV143v_kJAiLGfzSumWviNSow7eHFWLd7Cc2zSZw_BIul66lt"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+<div class="absolute inset-0 scanline opacity-20"></div>
+</div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-10 grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="space-y-stack-lg">
+<div class="inline-flex items-center gap-stack-sm bg-secondary-container/30 px-3 py-1 border border-primary/20 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#ffb3af]"></span>
+<span class="font-label-caps text-primary text-[10px] uppercase">Mission Status: Ready for Ignition</span>
+</div>
+<h1 class="font-display-xl text-white">
+                        THE FUTURE OF <span class="text-primary-container">ORBITAL</span> LOGISTICS
+                    </h1>
+<p class="font-body-lg text-on-surface-variant max-w-xl">
+                        Deploy satellite constellations, manage lunar cargo, and orchestrate interstellar data streams with our military-grade aerospace OS. Precision control from the edge of the void.
+                    </p>
+<div class="flex items-center gap-gutter pt-stack-md">
+<button class="bg-primary-container hover:bg-primary text-on-primary-container font-headline-md px-10 py-5 rounded-lg transition-all glow-red active:scale-95">
+                            Initiate Sequence
+                        </button>
+<button class="border border-outline/30 hover:bg-white/5 text-white font-headline-md px-10 py-5 rounded-lg transition-all backdrop-blur-md">
+                            View Tech Specs
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section (Bento Grid) -->
+<section class="py-24 bg-background relative">
+<div class="max-w-[1440px] mx-auto px-10">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-stack-lg">
+<div class="max-w-2xl">
+<h2 class="font-display-xl text-white text-5xl mb-stack-md uppercase tracking-tight">Technical <span class="text-primary-container">Command</span></h2>
+<p class="font-body-lg text-zinc-500">Engineered for sub-millisecond latency and mission-critical reliability across the solar system.</p>
+</div>
+<div class="font-mono-data text-primary uppercase tracking-[0.2em] border-b border-primary/50 pb-2">Modules.v4.02</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature Card 1 -->
+<div class="glass-panel p-10 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-primary" data-icon="satellite_alt">satellite_alt</span>
+</div>
+<div class="relative z-10">
+<div class="w-12 h-12 flex items-center justify-center bg-secondary-container/40 rounded-lg mb-6 border border-primary/20">
+<span class="material-symbols-outlined text-primary" data-icon="rocket_launch" data-weight="fill">rocket_launch</span>
+</div>
+<h3 class="font-headline-md text-white mb-4">Precision Launch</h3>
+<p class="font-body-md text-zinc-400">Automated trajectory optimization using real-time gravitational wave telemetry and atmospheric density mapping.</p>
+</div>
+</div>
+<!-- Feature Card 2 -->
+<div class="glass-panel p-10 rounded-xl relative overflow-hidden group border-primary/40 bg-zinc-900/50">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-primary" data-icon="radar">radar</span>
+</div>
+<div class="relative z-10">
+<div class="w-12 h-12 flex items-center justify-center bg-primary-container rounded-lg mb-6 shadow-[0_0_15px_rgba(255,83,87,0.5)]">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="monitoring" data-weight="fill">monitoring</span>
+</div>
+<h3 class="font-headline-md text-white mb-4">Neural Telemetry</h3>
+<p class="font-body-md text-zinc-400">Harness distributed edge computing for instant satellite health diagnostics and collision avoidance protocol.</p>
+</div>
+</div>
+<!-- Feature Card 3 -->
+<div class="glass-panel p-10 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-primary" data-icon="public">public</span>
+</div>
+<div class="relative z-10">
+<div class="w-12 h-12 flex items-center justify-center bg-secondary-container/40 rounded-lg mb-6 border border-primary/20">
+<span class="material-symbols-outlined text-primary" data-icon="security" data-weight="fill">security</span>
+</div>
+<h3 class="font-headline-md text-white mb-4">Encrypted Uplink</h3>
+<p class="font-body-md text-zinc-400">Quantum-resistant command sequences ensure your constellation remains secured against state-level interference.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-24 bg-surface-container-lowest relative overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px]"></div>
+</div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-10">
+<div class="text-center mb-20">
+<h2 class="font-display-xl text-white text-5xl mb-4">FLEET SCALING</h2>
+<p class="font-body-lg text-zinc-500">Tiered access for every stage of celestial expansion.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Tier 1 -->
+<div class="glass-panel rounded-xl flex flex-col border border-white/5">
+<div class="p-10 border-b border-white/5">
+<span class="font-label-caps text-zinc-500 uppercase tracking-widest block mb-4">Stage I</span>
+<h3 class="font-headline-lg text-white mb-2">Orbital</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-headline-lg text-white">$4,200</span>
+<span class="text-zinc-500 font-mono-data">/SOL</span>
+</div>
+</div>
+<div class="p-10 flex-grow space-y-4">
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">3 Satellite Units</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">LEO Access Only</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Standard Telemetry</span>
+</div>
+</div>
+<div class="p-10 pt-0">
+<button class="w-full border border-outline/30 hover:bg-white/5 text-white font-headline-md py-4 rounded-lg transition-all">Select Tier</button>
+</div>
+</div>
+<!-- Tier 2 - Featured -->
+<div class="glass-panel rounded-xl flex flex-col border-primary/50 relative scale-105 z-20 shadow-[0_0_40px_rgba(255,83,87,0.1)]">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary-container font-label-caps px-4 py-1 rounded-full uppercase text-[10px]">Recommended</div>
+<div class="p-10 border-b border-primary/20 bg-primary-container/5">
+<span class="font-label-caps text-primary uppercase tracking-widest block mb-4">Stage II</span>
+<h3 class="font-headline-lg text-white mb-2">Lunar</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-headline-lg text-white">$12,800</span>
+<span class="text-zinc-500 font-mono-data">/SOL</span>
+</div>
+</div>
+<div class="p-10 flex-grow space-y-4">
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="font-body-md">Unlimited LEO Units</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="font-body-md">Lunar Transfer Window</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="font-body-md">Priority Command Uplink</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="font-body-md">24/7 Ground Control</span>
+</div>
+</div>
+<div class="p-10 pt-0">
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary-container font-headline-md py-4 rounded-lg transition-all glow-red">Ignite Growth</button>
+</div>
+</div>
+<!-- Tier 3 -->
+<div class="glass-panel rounded-xl flex flex-col border border-white/5">
+<div class="p-10 border-b border-white/5">
+<span class="font-label-caps text-zinc-500 uppercase tracking-widest block mb-4">Stage III</span>
+<h3 class="font-headline-lg text-white mb-2">Interstellar</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-headline-lg text-white">Custom</span>
+</div>
+</div>
+<div class="p-10 flex-grow space-y-4">
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Deep Space Network</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Mars &amp; Beyond Support</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">White Glove Ops</span>
+</div>
+</div>
+<div class="p-10 pt-0">
+<button class="w-full border border-outline/30 hover:bg-white/5 text-white font-headline-md py-4 rounded-lg transition-all">Contact Ops</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA / Telemetry Section -->
+<section class="py-24 relative overflow-hidden">
+<div class="max-w-[1440px] mx-auto px-10">
+<div class="glass-panel rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+<div class="p-16 flex flex-col justify-center">
+<h2 class="font-display-xl text-4xl mb-6">SECURE YOUR <span class="text-primary-container">WINDOW</span></h2>
+<p class="font-body-lg text-zinc-400 mb-10">Launch manifests are filling up for the next lunar cycle. Onboard your fleet today.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<input class="bg-zinc-950 border border-white/10 rounded-lg px-6 py-4 focus:border-primary-container focus:ring-0 text-white placeholder:text-zinc-600 transition-colors" placeholder="Commander Email" type="email"/>
+<button class="bg-primary-container text-on-primary-container font-headline-md px-8 py-4 rounded-lg hover:bg-primary transition-all glow-red">Subscribe</button>
+</div>
+</div>
+<div class="relative h-[400px] md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up of a high-tech head-up display showing complex orbital telemetry, neon red data streams, and 3D wireframe models" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLq2x_9XabeOsSGIzVATjJ_tHY6gKmQoEYitjpeDRN9tmAi9_Hdqi0oXDwp7yw5EUmguuywkQVvKlYGz8TXq7N_XxTn8Jvmj1Gh-AOY12eIw1yMgdfjiUCs1KvVjDZ5kxdoqk7I2fj3VSTdteTGSLNRPzo6kFJst9rHWTWenWBdYC2VScZ0ZvQRZAIdo8i6cUhLlcMSqzVxoGDhaDwWxoCgOCHGk3JtG9HxpXFD05L8R39P4fNfohtJRT3rzVbhbxGNZYsxxnM3-A2"/>
+<div class="absolute inset-0 bg-gradient-to-l from-transparent to-zinc-950/80"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-white/5 bg-zinc-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-10 py-12 max-w-[1440px] mx-auto">
+<div class="text-lg font-bold text-red-600 font-['Space_Grotesk'] mb-6 md:mb-0">
+                LaunchPad
+            </div>
+<div class="text-zinc-500 font-['Space_Grotesk'] text-xs uppercase tracking-widest text-center md:text-left mb-6 md:mb-0">
+                © 2024 LaunchPad Aerospace. Mission Control Secured.
+            </div>
+<div class="flex gap-8">
+<a class="text-zinc-500 hover:text-red-500 transition-colors font-['Space_Grotesk'] text-xs uppercase tracking-widest" href="#">Privacy Policy</a>
+<a class="text-zinc-500 hover:text-red-500 transition-colors font-['Space_Grotesk'] text-xs uppercase tracking-widest" href="#">Terms of Service</a>
+<a class="text-zinc-500 hover:text-red-500 transition-colors font-['Space_Grotesk'] text-xs uppercase tracking-widest" href="#">Contact Command</a>
+</div>
+</div>
+</footer>
+</body></html>

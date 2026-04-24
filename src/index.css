@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+
+  --color-background: #131313;
+  --color-surface: #131313;
+  --color-surface-bright: #3a3939;
+  --color-surface-variant: #353534;
+  --color-on-surface: #e5e2e1;
+  --color-primary: #ffb3af;
+  --color-on-primary: #68000e;
+  --color-secondary: #ffb3ad;
+  --color-error: #ffb4ab;
+  --color-outline: #b08784;
+  --color-neon-black: #050505;
+  --color-midnight-red: #450A0A;
+  --color-ignition-red: #FF0033;
+  --color-stellar-white: #F8FAFC;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-neon-black);
+    color: var(--color-stellar-white);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(19, 19, 19, 0.4);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 83, 87, 0.1);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px rgba(255, 83, 87, 0.3);
+  }
+
+  .scanline {
+    background: linear-gradient(to bottom, transparent 50%, rgba(69, 10, 10, 0.05) 50%);
+    background-size: 100% 4px;
+  }
+}
